@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # Main Streamlit application
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      - LLM_BACKEND=local
+      - VECTOR_STORE_TYPE=chromadb
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - llm_service
+    networks:
+      - fi-risk-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  
+  # Optional: Local LLM service (ollama with mistral or similar)
+  llm_service:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    networks:
+      - fi-risk-network
+    command: serve
+    # Pull model on startup (optional)
+    # command: bash -c "ollama pull mistral && ollama serve"
+  
+  # Optional: Vector database (Chroma)
+  vectordb:
+    image: chromadb/chroma:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/data
+    networks:
+      - fi-risk-network
+    environment:
+      - ANONYMIZED_TELEMETRY=false
+
+networks:
+  fi-risk-network:
+    driver: bridge
+
+volumes:
+  ollama_data:
+  chroma_data:

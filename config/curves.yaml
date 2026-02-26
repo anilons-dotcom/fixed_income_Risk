@@ -1,0 +1,23 @@
+# EUR Yield Curves Configuration
+
+eur_ois:
+  name: "EUR OIS (Eonia)"
+  description: "Overnight indexed swap curve"
+  calendar: TARGET2
+  data_source: "sample_eur_ois_curve.csv"
+
+euribor_3m:
+  name: "EURIBOR 3M"
+  description: "3-month EURIBOR forward curve"
+  calendar: TARGET2
+  data_source: "sample_euribor_3m_curve.csv"
+
+euribor_6m:
+  name: "EURIBOR 6M"
+  description: "6-month EURIBOR forward curve"
+  calendar: TARGET2
+  data_source: "sample_euribor_6m_curve.csv"
+
+spreads:
+  ois_eur_euribor_3m: 0.08  # Basis points
+  ois_eur_euribor_6m: 0.15  # Basis points

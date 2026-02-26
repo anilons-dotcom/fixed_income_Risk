@@ -1,0 +1,62 @@
+# Risk Shock Scenarios Configuration
+
+parallel_shocks:
+  - name: "Parallel +25bp"
+    description: "Uniform 25bp yield increase"
+    size_bp: 25
+    curve_shift_type: "parallel"
+  
+  - name: "Parallel +50bp"
+    description: "Uniform 50bp yield increase"
+    size_bp: 50
+    curve_shift_type: "parallel"
+  
+  - name: "Parallel +100bp"
+    description: "Uniform 100bp yield increase"
+    size_bp: 100
+    curve_shift_type: "parallel"
+  
+  - name: "Parallel -25bp"
+    description: "Uniform 25bp yield decrease"
+    size_bp: -25
+    curve_shift_type: "parallel"
+  
+  - name: "Parallel -50bp"
+    description: "Uniform 50bp yield decrease"
+    size_bp: -50
+    curve_shift_type: "parallel"
+
+steepener_shocks:
+  - name: "Steepener 50bp"
+    description: "Short end -25bp, long end +25bp"
+    short_end_shift_bp: -25
+    long_end_shift_bp: 25
+    curve_shift_type: "steepener"
+
+flattener_shocks:
+  - name: "Flattener 50bp"
+    description: "Short end +25bp, long end -25bp"
+    short_end_shift_bp: 25
+    long_end_shift_bp: -25
+    curve_shift_type: "flattener"
+
+credit_spread_shocks:
+  aaa:
+    - name: "AAA +50bp"
+      size_bp: 50
+  
+  aa:
+    - name: "AA +75bp"
+      size_bp: 75
+  
+  a:
+    - name: "A +100bp"
+      size_bp: 100
+  
+  bbb:
+    - name: "BBB +150bp"
+      size_bp: 150
+  
+  bb:
+    - name: "BB +250bp"
+      size_bp: 250

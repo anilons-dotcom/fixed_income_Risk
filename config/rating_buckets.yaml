@@ -1,0 +1,101 @@
+# Credit Rating Buckets Configuration
+
+ratings:
+  aaa:
+    label: "AAA"
+    color: "#1f77b4"
+    spread_base_bp: 0
+    liquidity_score: 10
+    
+  aa:
+    label: "AA"
+    color: "#2ca02c"
+    spread_base_bp: 15
+    liquidity_score: 9
+  
+  a:
+    label: "A"
+    color: "#ff7f0e"
+    spread_base_bp: 40
+    liquidity_score: 8
+  
+  bbb:
+    label: "BBB"
+    color: "#d62728"
+    spread_base_bp: 100
+    liquidity_score: 7
+  
+  bb:
+    label: "BB"
+    color: "#9467bd"
+    spread_base_bp: 250
+    liquidity_score: 5
+  
+  b:
+    label: "B"
+    color: "#8c564b"
+    spread_base_bp: 400
+    liquidity_score: 3
+  
+  unrated:
+    label: "Unrated"
+    color: "#e377c2"
+    spread_base_bp: 150
+    liquidity_score: 4
+
+sectors:
+  government:
+    name: "Government"
+    include_ratings: [aaa, aa, a]
+  
+  financial:
+    name: "Financial Institutions"
+    include_ratings: [aa, a, bbb, bb]
+  
+  industrial:
+    name: "Industrial"
+    include_ratings: [a, bbb, bb]
+  
+  utilities:
+    name: "Utilities"
+    include_ratings: [a, bbb]
+  
+  consumer:
+    name: "Consumer Cyclical"
+    include_ratings: [bbb, bb, b]
+
+countries:
+  - name: "Italy"
+    code: "IT"
+    region: "Southern Europe"
+    oas_adjustment: 50  # bp
+  
+  - name: "Germany"
+    code: "DE"
+    region: "Central Europe"
+    oas_adjustment: 0
+  
+  - name: "Spain"
+    code: "ES"
+    region: "Southern Europe"
+    oas_adjustment: 35
+  
+  - name: "France"
+    code: "FR"
+    region: "Western Europe"
+    oas_adjustment: 10
+  
+  - name: "Netherlands"
+    code: "NL"
+    region: "Western Europe"
+    oas_adjustment: 5
+  
+  - name: "Belgium"
+    code: "BE"
+    region: "Western Europe"
+    oas_adjustment: 15
+  
+  - name: "Austria"
+    code: "AT"
+    region: "Central Europe"
+    oas_adjustment: 8

@@ -1,0 +1,14 @@
+ISIN,issuer,coupon,maturity_date,notional,currency,position_type,rating,country,sector,market_price,credit_spread
+IT0005362552,Italian Ministry of Economy,2.00%,2032-02-26,1000000,EUR,bond,BBB+,Italy,Government,99.50,0
+DE0001141409,German Finance Ministry,1.50%,2033-07-21,1500000,EUR,bond,AAA,Germany,Government,101.20,0
+ES0000012947,Spanish Treasury,2.50%,2034-10-31,800000,EUR,bond,A,Spain,Government,100.80,0
+FR0010171696,French OATS,1.75%,2033-05-25,1200000,EUR,bond,AA,France,Government,100.50,0
+NL0006223714,Dutch Treasury,1.25%,2032-01-15,600000,EUR,bond,AAA,Netherlands,Government,102.00,0
+BE0002380125,Belgian Treasury,2.10%,2034-06-22,500000,EUR,bond,AA+,Belgium,Government,100.30,0
+AT0000999954,Austrian Treasury,1.80%,2033-11-28,400000,EUR,bond,AA+,Austria,Government,100.90,0
+ISIN_CORP1,ABN AMRO Bank,3.50%,2029-03-15,750000,EUR,bond,A-,Netherlands,Financial,98.50,150
+ISIN_CORP2,ING Groep,3.25%,2028-06-20,600000,EUR,bond,BBB+,Netherlands,Financial,99.20,140
+ISIN_CORP3,Banco Santander,4.00%,2030-09-10,900000,EUR,bond,BBB-,Spain,Financial,97.80,250
+ISIN_CORP4,BMW Finance,2.75%,2027-12-01,500000,EUR,bond,A,Germany,Industrial,100.10,80
+ISIN_CORP5,Siemens,2.50%,2029-04-30,450000,EUR,bond,A+,Germany,Industrial,100.50,70
+ISIN_CORP6,LVMH Finance,2.25%,2031-08-15,350000,EUR,bond,A,France,Consumer,101.00,60
